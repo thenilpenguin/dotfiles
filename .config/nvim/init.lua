@@ -22,8 +22,12 @@ vim.pack.add({
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/stevearc/conform.nvim" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+    { src = "https://github.com/dchinmay2/alabaster.nvim" },
+    { src = "https://github.com/sindrets/diffview.nvim" },
+    { src = "https://github.com/neogitorg/neogit" }
 })
 
+vim.cmd.colorscheme("alabaster")
 
 require("conform").setup({
     formatters_by_ft = {
@@ -109,6 +113,8 @@ vim.keymap.set("n", "<leader>'", function() Snacks.picker.resume() end)
 vim.keymap.set("n", "gd", function() Snacks.picker.lsp_definitions() end)
 vim.keymap.set("n", "grr", function() Snacks.picker.lsp_references() end)
 
+vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>")
+
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -136,6 +142,9 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#45475a", bg = "none" })
+vim.api.nvim_set_hl(0, "StatusLine", { fg = "#cecece", bg = "none" })
+vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#9f9f9f", bg = "none" })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { undercurl = true })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true })

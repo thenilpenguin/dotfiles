@@ -1,0 +1,11 @@
+{
+  "title": "Cloud Sync",
+  "tooltip": "Left-click for details, right-click to sync now",
+  "timer": "Timer",
+  "service": "Service",
+  "nextRun": "Next run",
+  "lastRun": "Last run",
+  "syncNow": "Sync now",
+  "syncing": "Syncing...",
+  "error": "Error"
+}

@@ -2,7 +2,7 @@
 Description=Run rclone bisync every 1 minute
 
 [Timer]
-OnBootSec=1min
+OnStartupSec=1min
 OnUnitActiveSec=1min
 AccuracySec=5s
 Persistent=true

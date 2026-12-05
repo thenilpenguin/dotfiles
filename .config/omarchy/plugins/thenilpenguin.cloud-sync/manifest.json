@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "thenilpenguin.cloud-sync",
+  "name": "Rclone Sync",
+  "version": "1.0.0",
+  "author": "thenilpenguin",
+  "description": "Shows rclone-bisync timer countdown and sync status",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Rclone Sync",
+    "description": "Shows rclone-bisync timer countdown and sync status",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
