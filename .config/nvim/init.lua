@@ -22,8 +22,10 @@ vim.pack.add({
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/stevearc/conform.nvim" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+    { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+    { src = "https://github.com/tadmccorkle/markdown.nvim" },
+    { src = "https://github.com/bullets-vim/bullets.vim" }
 })
-
 
 require("conform").setup({
     formatters_by_ft = {
@@ -84,14 +86,23 @@ vim.lsp.config("gopls", {
     root_markers = { "go.mod", ".git", "*.go" },
 })
 
+vim.lsp.config("marksman", {
+    cmd = { "marksman", "server" },
+    filetypes = { "markdown", "markdown.mdx" },
+    root_markers = { ".marksman.toml", ".git" },
+})
+
 vim.lsp.enable("tsc")
 vim.lsp.enable("oxlint")
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("ols")
 vim.lsp.enable("gopls")
+vim.lsp.enable("marksman")
 
 local Snacks = require("snacks")
 Snacks.setup({ picker = { icons = { files = { enabled = false }}}})
+require("render-markdown").setup({})
+require("markdown").setup({})
 
 vim.keymap.set({ "n", "v" }, "+y", [["+y]])
 vim.keymap.set({ "n", "v" }, "+d", [["_d]])
@@ -108,6 +119,8 @@ vim.keymap.set("n", "<leader>/", function() Snacks.picker.grep() end)
 vim.keymap.set("n", "<leader>'", function() Snacks.picker.resume() end)
 vim.keymap.set("n", "gd", function() Snacks.picker.lsp_definitions() end)
 vim.keymap.set("n", "grr", function() Snacks.picker.lsp_references() end)
+
+vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>")
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
@@ -136,6 +149,13 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+vim.api.nvim_set_hl(0, "FloatBorder", { fg = "#45475a", bg = "none" })
+vim.api.nvim_set_hl(0, "SnacksPickerListCursorLine", { bg = "#353543" })
+vim.api.nvim_set_hl(0, "SnacksPickerDir", { link = "Comment" })
+vim.api.nvim_set_hl(0, "SnacksPickerPathHidden", { link = "Comment" })
+vim.api.nvim_set_hl(0, "SnacksPickerPathIgnored", { link = "Comment" })
+vim.api.nvim_set_hl(0, "StatusLine", { fg = "#cecece", bg = "none" })
+vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#9f9f9f", bg = "none" })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { undercurl = true })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineWarn", { undercurl = true })
 vim.api.nvim_set_hl(0, "DiagnosticUnderlineInfo", { undercurl = true })

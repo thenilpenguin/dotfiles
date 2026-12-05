@@ -15,4 +15,8 @@
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 
 (setq default-frame-alist
-      '((alpha-background . 80)))
+      '((menu-bar-lines . 0)
+        (tool-bar-lines . 0)
+        (vertical-scroll-bars . nil)
+		(font . "Roboto Mono-10")
+		(alpha-background . 0.85)))
