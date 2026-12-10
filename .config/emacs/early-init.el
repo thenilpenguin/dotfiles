@@ -13,3 +13,5 @@
 (setq auto-save-file-name-transforms `((".*" ,(concat user-emacs-directory "auto-save/") t)))
 (setq lock-file-name-transforms `((".*" ,(concat user-emacs-directory "lock-files/") t)))
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+
+(add-to-list 'default-frame-alist '(alpha-background . 90))

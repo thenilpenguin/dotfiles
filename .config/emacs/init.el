@@ -58,6 +58,7 @@
 (use-package icomplete
   :straight (:type built-in)
   :config
+  (setq completion-auto-help nil)
   (fido-vertical-mode 1))
 
 ;;
@@ -88,12 +89,6 @@
 (use-package completion-preview
   :ensure nil
   :hook (prog-mode . completion-preview-mode)
-  :config
-  (setq completion-show-help nil)
-  (setq completions-header-format nil)
-  (setq completions-format 'one-column)
-  (setq completions-max-height 15)
-  (setq completions-detailed t)
   :bind
   (:map completion-preview-active-mode-map
 		("M-n" . completion-preview-next-candidate)
