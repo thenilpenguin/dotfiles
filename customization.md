@@ -84,15 +84,6 @@ Please apply these customizations to my Omarchy setup (omitting items already ma
     o.bind("SUPER + ALT + minus", "Set column half width (0.5)", hl.dsp.layout("colresize 0.5"))
     ```
 
-- **Idle & Display Off Behavior (`~/.config/omarchy/shell.json`):**
-  - Disable screensaver and turn display off after 2 minutes of idle:
-    ```json
-    "idle": {
-      "lock": 120,
-      "screensaver": 0
-    }
-    ```
-
 - **Monitor Navigation Keybindings (`~/.config/hypr/bindings.lua`):**
   - Rebind `Super + Ctrl + Left/Right` (and `Up/Down`) to move focus across monitors:
     ```lua
