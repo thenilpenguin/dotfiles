@@ -2,6 +2,34 @@
 
 (load (expand-file-name "omarchy" user-emacs-directory))
 
+(defun my/sync-ansi-colors (&rest _)
+  "Sync Emacs `ansi-color-*' faces (and ghostel) with Omarchy's active theme."
+  (require 'ansi-color)
+  (dolist (spec '((ansi-color-black          . omarchy-color-black)
+                  (ansi-color-red            . omarchy-color-red)
+                  (ansi-color-green          . omarchy-color-green)
+                  (ansi-color-yellow         . omarchy-color-yellow)
+                  (ansi-color-blue           . omarchy-color-blue)
+                  (ansi-color-magenta        . omarchy-color-magenta)
+                  (ansi-color-cyan           . omarchy-color-cyan)
+                  (ansi-color-white          . omarchy-color-white)
+                  (ansi-color-bright-black   . omarchy-color-bright-black)
+                  (ansi-color-bright-red     . omarchy-color-bright-red)
+                  (ansi-color-bright-green   . omarchy-color-bright-green)
+                  (ansi-color-bright-yellow  . omarchy-color-bright-yellow)
+                  (ansi-color-bright-blue    . omarchy-color-bright-blue)
+                  (ansi-color-bright-magenta . omarchy-color-bright-magenta)
+                  (ansi-color-bright-cyan    . omarchy-color-bright-cyan)
+                  (ansi-color-bright-white   . omarchy-color-bright-white)))
+    (when (boundp (cdr spec))
+      (let ((color (symbol-value (cdr spec))))
+        (set-face-attribute (car spec) nil :foreground color :background color))))
+  (when (fboundp 'ghostel-sync-theme)
+    (ghostel-sync-theme)))
+
+(my/sync-ansi-colors)
+(advice-add 'omarchy-apply-theme :after #'my/sync-ansi-colors)
+
 ;; Bootstrap straight.el
 (defvar bootstrap-version)
 (let ((bootstrap-file (expand-file-name "straight/repos/straight.el/bootstrap.el" (or (bound-and-true-p straight-base-dir) user-emacs-directory)))
