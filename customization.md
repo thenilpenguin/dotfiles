@@ -61,29 +61,6 @@ Please apply these customizations to my Omarchy setup (omitting items already ma
     ```
   - Reload Hyprland and verify with `hyprctl reload && hyprctl configerrors`.
 
-- **Scrolling Workspace Layout & Column Resizing:**
-  - In `~/.config/hypr/looknfeel.lua`, configure the scrolling layout so each window defaults to 1 full screen width (`0.97` width with subtle peek margin) and define preconfigured widths:
-    ```lua
-    hl.config({
-      scrolling = {
-        column_width = 0.97,
-        explicit_column_widths = "0.5, 0.75, 0.97",
-      },
-    })
-    ```
-  - In `~/.config/hypr/bindings.lua`, rebind `Super + Alt + F` to set column full width via `layoutmsg` so focus navigation remains unlocked, and add native column resize shortcuts that work reliably across all columns (including the rightmost):
-    ```lua
-    o.rebind("SUPER + ALT + F", "Full width column", hl.dsp.layout("colresize 0.97"))
-    o.rebind("SUPER + code:21", "Expand column width", hl.dsp.layout("colresize +conf"))
-    o.rebind("SUPER + code:20", "Shrink column width", hl.dsp.layout("colresize -conf"))
-    o.bind("SUPER + equal", "Expand column width", hl.dsp.layout("colresize +conf"))
-    o.bind("SUPER + minus", "Shrink column width", hl.dsp.layout("colresize -conf"))
-    o.rebind("SUPER + ALT + code:21", "Set column full width (0.97)", hl.dsp.layout("colresize 0.97"))
-    o.rebind("SUPER + ALT + code:20", "Set column half width (0.5)", hl.dsp.layout("colresize 0.5"))
-    o.bind("SUPER + ALT + equal", "Set column full width (0.97)", hl.dsp.layout("colresize 0.97"))
-    o.bind("SUPER + ALT + minus", "Set column half width (0.5)", hl.dsp.layout("colresize 0.5"))
-    ```
-
 - **Monitor Navigation Keybindings (`~/.config/hypr/bindings.lua`):**
   - Rebind `Super + Ctrl + Left/Right` (and `Up/Down`) to move focus across monitors:
     ```lua
@@ -92,12 +69,6 @@ Please apply these customizations to my Omarchy setup (omitting items already ma
     o.bind("SUPER + CTRL + UP", "Focus on above monitor", hl.dsp.focus({ monitor = "u" }))
     o.bind("SUPER + CTRL + DOWN", "Focus on below monitor", hl.dsp.focus({ monitor = "d" }))
     ```
-
-- **Default Agent Keybinding (`~/.config/hypr/bindings.lua`):**
-   - Rebind `Super + Shift + A` (default ChatGPT webapp) to launch the default coding agent:
-     ```lua
-     o.rebind("SUPER + SHIFT + A", "Agent", "omarchy-agent --pick")
-     ```
 
 - **Rclone Google Drive Bisync (`~/.config/systemd/user/rclone-bisync.{service,timer}`):**
   - The systemd user units are stowed from dotfiles (syncing `~/GoogleDrive/sync` ↔ `gdrive:sync` every 3 minutes).
