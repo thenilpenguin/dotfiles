@@ -10,10 +10,19 @@
 	  (eval-print-last-sexp)))
   (load bootstrap-file nil 'nomessage))
 
-(straight-use-package 'use-package)
+;; Tell straight.el to use Emacs's built-in packages instead of cloning them
+;; (including when pulled in as transitive dependencies).
+(setq straight-built-in-pseudo-packages
+      (append straight-built-in-pseudo-packages
+              '(use-package bind-key which-key
+                project icomplete org completion-preview
+                eglot xref eldoc flymake jsonrpc
+                external-completion seq)))
+
+(require 'use-package)
 
 (use-package emacs
-  :ensure nil
+  :straight (:type built-in)
   :config
   (setopt mode-line-collapse-minor-modes t)
   (setq-default truncate-lines t)
@@ -21,7 +30,6 @@
   (pixel-scroll-precision-mode t))
 
 (use-package exec-path-from-shell
-  :ensure t
   :config
   (exec-path-from-shell-initialize))
 
@@ -29,7 +37,7 @@
 ;; help me out.
 
 (use-package which-key
-  :ensure t
+  :straight (:type built-in)
   :config
   (which-key-mode 1)
   (setq which-key-idle-delay 0.5)
@@ -50,7 +58,6 @@
 ;;
 
 (use-package magit
-  :ensure t
   :bind (("C-x g" . magit-status)
 		 ("C-c g" . magit-file-dispatch)))
 
@@ -93,7 +100,7 @@
   (setq org-default-notes-file (concat org-directory "/todo.org")))
 
 (use-package completion-preview
-  :ensure nil
+  :straight (:type built-in)
   :hook (prog-mode . completion-preview-mode)
   :config
   (setq completion-show-help nil)
@@ -117,6 +124,21 @@
 		 ("t" . ghostel-project)
          ("T" . ghostel-project-list-buffers)))
 
+(use-package agy
+  :straight (agy :type git :host github :repo "thenilpenguin/agy.el")
+  :custom
+  (agy-environment '("AGY_CLI_HIDE_LOGO=1"
+                     "AGY_CLI_HIDE_ACCOUNT=1"))
+  :bind (("C-c A" . agy)
+         ("C-c r a" . agy-annotate)
+         ("C-c r s" . agy-annotate-send)
+         ("C-c r l" . agy-annotate-list)
+         ("C-c r d" . agy-annotate-remove)
+         ("C-c r c" . agy-annotate-clear)
+         :map project-prefix-map
+         ("a" . agy-project)
+         ("A" . agy-project-new)))
+
 (use-package hyperbole
   :demand t
   :config (hyperbole-mode 1))
@@ -126,10 +148,8 @@
 ;;
 
 (use-package eglot
-  :straight t
-  :hook ((odin-ts-mode typescript-ts-mode tsx-ts-mode js-ts-mode
-          go-ts-mode go-mod-ts-mode rust-ts-mode
-          markdown-mode gfm-mode) . eglot-ensure)
+  :straight (:type built-in)
+  :hook ((odin-ts-mode typescript-ts-mode tsx-ts-mode js-ts-mode go-ts-mode go-mod-ts-mode markdown-mode gfm-mode) . eglot-ensure)
   :bind (:map eglot-mode-map ("C-c e a" . eglot-code-actions)
               ("C-c e r" . eglot-rename)
               ("C-c e f" . eglot-format)
@@ -150,7 +170,6 @@
 
 (add-to-list 'auto-mode-alist '("\\.go\\'" . go-ts-mode))
 (add-to-list 'auto-mode-alist '("go\\.mod\\'" . go-mod-ts-mode))
-(add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-ts-mode))
 (setq go-ts-mode-indent-offset 4)
 
 (add-to-list 'auto-mode-alist '("\\.ts\\'" . typescript-ts-mode))
@@ -159,7 +178,6 @@
 (add-to-list 'major-mode-remap-alist '(js-mode . js-ts-mode))
 
 (use-package markdown-mode
-  :ensure t
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'"          . markdown-mode)
          ("\\.markdown\\'"    . markdown-mode))

@@ -18,5 +18,5 @@
       '((menu-bar-lines . 0)
         (tool-bar-lines . 0)
         (vertical-scroll-bars . nil)
-		(font . "Roboto Mono-10")
+		(font . "Roboto Mono:pixelsize=13")
 		(alpha-background . 0.85)))
